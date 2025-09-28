@@ -16,10 +16,9 @@ public class MainActivity extends AppCompatActivity {
 
         RecyclerView recyclerView = findViewById(R.id.recyclerView);
 
-        List<String> items = Arrays.asList("Item 1", "Item 2", "Item 3", "Item 4", "Item 5");
+        List<String> items = Arrays.asList("Apple", "Banana", "Orange", "Mango", "Grapes");
 
-        SimpleAdapter adapter = new SimpleAdapter(items);
-        recyclerView.setAdapter(adapter);
+        recyclerView.setAdapter(new MyAdapter(items));
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
     }
 }

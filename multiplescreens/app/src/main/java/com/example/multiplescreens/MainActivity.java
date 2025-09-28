@@ -29,7 +29,7 @@ public class MainActivity extends AppCompatActivity {
                 String name = nameInput.getText().toString();
 
                 // Create Intent to navigate to second activity
-                Intent intent = new Intent(MainActivity.this, com.example.introduction.WelcomeActivity.class);
+                Intent intent = new Intent(MainActivity.this, WelcomeActivity.class);
 
                 // Pass data to next screen
                 intent.putExtra("NAME", name);

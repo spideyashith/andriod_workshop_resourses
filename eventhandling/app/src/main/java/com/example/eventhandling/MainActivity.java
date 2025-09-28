@@ -1,4 +1,4 @@
-package com.example.introduction;
+package com.example.eventhandling;
 
 import android.os.Bundle;
 import android.view.View;
@@ -10,39 +10,62 @@ import androidx.appcompat.app.AppCompatActivity;
 
 public class MainActivity extends AppCompatActivity {
 
-    private TextView counterText;
-    private Button clickButton;
-    private Button resetButton;
-    private int counter = 0;
+    // STEP 1: Declare UI components as private variables
+    // This allows us to access them throughout the class
+    private TextView displayText;
+    private Button changeTextButton;
+    private Button showToastButton;
+
+    // Variable to track state
+    private boolean isTextChanged = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        // STEP 2: Connect Java to XML layout file
+        // This tells Android which layout to display
         setContentView(R.layout.activity_main);
 
-        // Connect XML to Java with findViewById
-        counterText = findViewById(R.id.counterText);
-        clickButton = findViewById(R.id.clickButton);
-        resetButton = findViewById(R.id.resetButton);
+        // STEP 3: Connect XML views to Java variables using findViewById
+        // findViewById() finds the view by its ID from XML
+        displayText = findViewById(R.id.displayText);
+        changeTextButton = findViewById(R.id.changeTextButton);
+        showToastButton = findViewById(R.id.showToastButton);
 
-        // Add click listener for click button
-        clickButton.setOnClickListener(new View.OnClickListener() {
+        // STEP 4: Set up event listeners for button clicks
+        // Method 1: Using anonymous OnClickListener (most common way)
+        changeTextButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                counter++;
-                counterText.setText("Count: " + counter);
-                Toast.makeText(MainActivity.this, "Clicked!", Toast.LENGTH_SHORT).show();
+                // This code runs when button is clicked
+                handleTextChange();
             }
         });
 
-        // Add click listener for reset button
-        resetButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                counter = 0;
-                counterText.setText("Count: " + counter);
-                Toast.makeText(MainActivity.this, "Reset!", Toast.LENGTH_SHORT).show();
-            }
-        });
+        // Method 2: Using lambda expression (shorter way - same result)
+        showToastButton.setOnClickListener(v -> showToastMessage());
+    }
+
+    // STEP 5: Create separate methods to handle different events
+    // This keeps code organized and reusable
+    private void handleTextChange() {
+        if (!isTextChanged) {
+            // Change text and button
+            displayText.setText("Hello Android Developer! 🚀");
+            changeTextButton.setText("Reset Text");
+            isTextChanged = true;
+        } else {
+            // Reset to original
+            displayText.setText("Welcome to Event Handling!");
+            changeTextButton.setText("Change Text");
+            isTextChanged = false;
+        }
+    }
+
+    private void showToastMessage() {
+        // Toast shows temporary message to user
+        // FORMAT: Toast.makeText(context, message, duration)
+        Toast.makeText(this, "Button clicked! 👍", Toast.LENGTH_SHORT).show();
     }
 }
