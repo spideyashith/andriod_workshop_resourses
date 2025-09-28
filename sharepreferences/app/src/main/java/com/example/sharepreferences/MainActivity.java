@@ -12,35 +12,39 @@ import androidx.appcompat.app.AppCompatActivity;
 
 public class MainActivity extends AppCompatActivity {
 
+    // UI elements
     private EditText usernameInput;
     private Button saveButton;
     private Button loadButton;
     private Button clearButton;
     private TextView welcomeText;
 
+    // SharedPreferences object
     private SharedPreferences sharedPreferences;
-    private static final String PREFS_NAME = "MyPrefs";
-    private static final String USERNAME_KEY = "username";
+
+    // Keys and file name
+    private static final String PREFS_NAME = "MyPrefs";   // file name
+    private static final String USERNAME_KEY = "username"; // key for saving data
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        // Initialize views
+        // Initialize views from XML
         usernameInput = findViewById(R.id.usernameInput);
         saveButton = findViewById(R.id.saveButton);
         loadButton = findViewById(R.id.loadButton);
         clearButton = findViewById(R.id.clearButton);
         welcomeText = findViewById(R.id.welcomeText);
 
-        // Get SharedPreferences
+        // Get SharedPreferences file (MyPrefs.xml)
         sharedPreferences = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
 
-        // Load saved data on app start
+        // Load saved username (if exists) when app starts
         loadData();
 
-        // Save button click
+        // Save button → save username to SharedPreferences
         saveButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -48,7 +52,7 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        // Load button click
+        // Load button → load username from SharedPreferences
         loadButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -56,7 +60,7 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        // Clear button click
+        // Clear button → delete username from SharedPreferences
         clearButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -65,13 +69,14 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
+    // 🔹 Save username into SharedPreferences
     private void saveData() {
         String username = usernameInput.getText().toString().trim();
 
         if (!username.isEmpty()) {
             SharedPreferences.Editor editor = sharedPreferences.edit();
-            editor.putString(USERNAME_KEY, username);
-            editor.apply(); // or commit()
+            editor.putString(USERNAME_KEY, username); // store value
+            editor.apply(); // save changes
 
             Toast.makeText(this, "Username saved!", Toast.LENGTH_SHORT).show();
             welcomeText.setText("Welcome, " + username + "!");
@@ -80,23 +85,25 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    // 🔹 Load username from SharedPreferences
     private void loadData() {
-        String savedUsername = sharedPreferences.getString(USERNAME_KEY, "");
+        String savedUsername = sharedPreferences.getString(USERNAME_KEY, ""); // default = ""
 
         if (!savedUsername.isEmpty()) {
-            usernameInput.setText(savedUsername);
+            usernameInput.setText(savedUsername); // show in input field
             welcomeText.setText("Welcome back, " + savedUsername + "!");
         } else {
             welcomeText.setText("No saved username");
         }
     }
 
+    // 🔹 Clear username from SharedPreferences
     private void clearData() {
         SharedPreferences.Editor editor = sharedPreferences.edit();
-        editor.remove(USERNAME_KEY);
+        editor.remove(USERNAME_KEY); // remove specific key
         editor.apply();
 
-        usernameInput.setText("");
+        usernameInput.setText(""); // clear input field
         welcomeText.setText("Username cleared");
         Toast.makeText(this, "Data cleared!", Toast.LENGTH_SHORT).show();
     }
