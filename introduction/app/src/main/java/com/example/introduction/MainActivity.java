@@ -1,78 +1,66 @@
 package com.example.introduction;
 
 import android.os.Bundle;
-import android.widget.TextView;
-import android.widget.Toast;
+import android.util.Log;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class MainActivity extends AppCompatActivity {
 
-    private TextView statusText;
+    private static final String TAG = "LifecycleDemo"; // Tag for Logcat
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        statusText = findViewById(R.id.statusText);
-
-        showLifecycleMessage("onCreate() - Activity Created");
+        Log.d(TAG, "onCreate() - Activity Created");
     }
 
     @Override
     protected void onStart() {
         super.onStart();
-        showLifecycleMessage("onStart() - Activity Visible");
+        Log.d(TAG, "onStart() - Activity Visible");
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        showLifecycleMessage("onResume() - Activity Interactive");
+        Log.d(TAG, "onResume() - Activity Interactive");
     }
 
     @Override
     protected void onPause() {
         super.onPause();
-        showLifecycleMessage("onPause() - Activity Paused");
+        Log.d(TAG, "onPause() - Activity Paused");
     }
 
     @Override
     protected void onStop() {
         super.onStop();
-        showLifecycleMessage("onStop() - Activity Hidden");
+        Log.d(TAG, "onStop() - Activity Hidden");
     }
 
     @Override
     protected void onRestart() {
         super.onRestart();
-        showLifecycleMessage("onRestart() - Activity Restarting");
+        Log.d(TAG, "onRestart() - Activity Restarting");
     }
 
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        showLifecycleMessage("onDestroy() - Activity Destroyed");
+        Log.d(TAG, "onDestroy() - Activity Destroyed");
     }
 
     @Override
     protected void onSaveInstanceState(Bundle outState) {
         super.onSaveInstanceState(outState);
-        showLifecycleMessage("onSaveInstanceState() - Saving Data");
+        Log.d(TAG, "onSaveInstanceState() - Saving Data");
     }
 
     @Override
     protected void onRestoreInstanceState(Bundle savedInstanceState) {
         super.onRestoreInstanceState(savedInstanceState);
-        showLifecycleMessage("onRestoreInstanceState() - Restoring Data");
-    }
-
-    private void showLifecycleMessage(String message) {
-        // Update screen text
-        if (statusText != null) {
-            statusText.setText(message);
-        }
-        // Show toast popup
-        Toast.makeText(this, message, Toast.LENGTH_LONG).show();
+        Log.d(TAG, "onRestoreInstanceState() - Restoring Data");
     }
 }

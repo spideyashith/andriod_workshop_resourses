@@ -14,15 +14,4 @@
         android:textStyle="bold"
         android:layout_marginBottom="40dp" />
 
-    <TextView
-        android:id="@+id/statusText"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Starting..."
-        android:textSize="18sp"
-        android:textColor="#4CAF50"
-        android:gravity="center"
-        android:background="#F0F0F0"
-        android:padding="20dp" />
-
 </LinearLayout>
