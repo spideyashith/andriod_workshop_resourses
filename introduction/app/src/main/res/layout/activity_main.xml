@@ -1,38 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
-    android:orientation="vertical"
-    android:gravity="center"
-    android:padding="16dp"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".MainActivity">
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="20dp">
 
     <TextView
-        android:id="@+id/welcomeText"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Hello Android!"
+        android:text="Activity Lifecycle Demo"
         android:textSize="24sp"
-        android:textColor="#2196F3"
-        android:layout_marginBottom="20dp" />
+        android:textStyle="bold"
+        android:layout_marginBottom="40dp" />
 
     <TextView
-        android:id="@+id/lifecycleStatus"
+        android:id="@+id/statusText"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Activity Status: Created"
-        android:textSize="16sp"
+        android:text="Starting..."
+        android:textSize="18sp"
         android:textColor="#4CAF50"
-        android:layout_marginBottom="20dp" />
-
-    <Button
-        android:id="@+id/changeTextButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Change Message"
-        android:textSize="16sp" />
+        android:gravity="center"
+        android:background="#F0F0F0"
+        android:padding="20dp" />
 
 </LinearLayout>

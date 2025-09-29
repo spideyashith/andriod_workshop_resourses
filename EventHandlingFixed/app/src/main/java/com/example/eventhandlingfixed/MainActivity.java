@@ -30,7 +30,8 @@ public class MainActivity extends AppCompatActivity {
             public void onClick(View v) {
                 // Event handling code - runs when button is clicked
                 textDisplay.setText("Button Clicked Successfully! 🎉");
-                Toast.makeText(MainActivity.this, "Event Handled!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(MainActivity.this, "Event Handled!",
+                        Toast.LENGTH_LONG).show();
             }
         });
     }
